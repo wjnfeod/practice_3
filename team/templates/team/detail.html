@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ pokemon.name }}</title>
+</head>
+<body>
+
+    <h1>{{ pokemon.name|title }}</h1>
+
+    <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+
+    <p><strong>Номер:</strong> {{ pokemon.pokemon_id }}</p>
+    <p><strong>Типы:</strong> {{ pokemon.types }}</p>
+    <p><strong>Рост:</strong> {{ pokemon.height }}</p>
+    <p><strong>Вес:</strong> {{ pokemon.weight }}</p>
+    <p><strong>Способности:</strong> {{ pokemon.abilities }}</p>
+
+    <a href="{% url 'index' %}">Вернуться к команде</a>
+
+</body>
+</html>

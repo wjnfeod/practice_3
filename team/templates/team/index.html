@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Менеджер команды Pokémon</title>
+</head>
+<body>
+
+    <h1>Менеджер команды Pokémon</h1>
+
+    <h2>Добавить покемона</h2>
+
+    <form method="POST" action="{% url 'add_pokemon' %}">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Введите имя покемона"
+            required
+        >
+
+        <button type="submit">Добавить</button>
+    </form>
+
+    <hr>
+
+    <h2>Моя команда</h2>
+
+    {% if team %}
+        {% for pokemon in team %}
+
+            <div>
+                <h3>{{ pokemon.name|title }}</h3>
+
+                <img
+                    src="{{ pokemon.image }}"
+                    alt="{{ pokemon.name }}"
+                    width="150"
+                >
+
+                <p>Типы: {{ pokemon.types }}</p>
+
+                <a href="{% url 'pokemon_detail' pokemon.id %}">
+                    Подробнее
+                </a>
+
+                <form
+                    method="POST"
+                    action="{% url 'delete_pokemon' pokemon.id %}"
+                >
+                    {% csrf_token %}
+                    <button type="submit">Удалить</button>
+                </form>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+    {% else %}
+        <p>Ваша команда пока пуста. Добавьте первого покемона!</p>
+    {% endif %}
+
+</body>
+</html>
